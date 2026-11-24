@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Sílvio Baptista</title>
+
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h1>Bem-vindo!</h1>
+
+        <p>Entre ao meu portifólio pessoal</p>
+
+        <form id="loginForm">
+
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email"
+                placeholder="Introduz o teu email" required>
+            </div>
+
+           
+            <div class="input-group">
+            <label for="password">Palavra-passe</label>
+
+            <div class="password-container">
+           <input
+            type="password"
+            id="password"
+            placeholder="Introduz a tua palavra-passe"
+            required
+        >
+
+        <button type="button" id="togglePassword" class="toggle-password">
+            👁
+        </button>
+    </div>
+</div>
+
+
+            <button type="submit">Entrar</button>
+
+        </form>
+
+        <p class="register">
+            Ainda não tens conta?
+            <a href="register.html">Criar conta</a>
+        </p>
+
+    </div>
+
+     <script  type="module" src="js/login.js"></script> 
+<script>
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+
+    togglePassword.addEventListener("click", () => {
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            togglePassword.textContent = "🙈";
+        } else {
+            passwordInput.type = "password";
+            togglePassword.textContent = "👁";
+        }
+
+    });
+</script>
+
+</body>
+</html>

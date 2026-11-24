@@ -1,0 +1,115 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #071426;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.login-container {
+    background: #10243d;
+    padding: 40px;
+    width: 350px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px #007bff55;
+}
+
+h1 {
+    text-align: center;
+    color: #168cff;
+    margin-bottom: 10px;
+}
+
+.login-container p {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #cbd5e1;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #168cff;
+    border-radius: 7px;
+    background: #071426;
+    color: white;
+    outline: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #168cff;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0066cc;
+}
+
+.register {
+    margin-top: 20px;
+}
+
+.register a {
+    color: #168cff;
+    text-decoration: none;
+}
+
+.password-container {
+    position: relative;
+    width: 100%;
+}
+
+.password-container input {
+    width: 100%;
+    padding-right: 45px;
+    box-sizing: border-box;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 35px;
+    height: 35px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #168cff;
+}
+
+.toggle-password:hover {
+    background: transparent;
+}

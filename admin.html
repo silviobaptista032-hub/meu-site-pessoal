@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Painel administrativo do portefólio pessoal de Sílvio Baptista.">
+
+    <title>Painel de Administração | Sílvio Baptista</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <div class="perfil-admin">
+
+                <div class="perfil-fotografia">
+                    <img src="imagens/perfil.jpg" alt="Fotografia de Sílvio Baptista">
+                    <span class="estado-perfil"></span>
+                </div>
+
+                <h2>Sílvio Baptista</h2>
+                <p>Administrador</p>
+
+            </div>
+
+            <nav class="menu-admin" aria-label="Menu administrativo">
+
+                <a href="#inicio" class="menu-ativo">
+                    <span>⌂</span> Início
+                </a>
+
+                <a href="#mensagens">
+                    <span>✉</span> Mensagens
+                    <span class="contador-menu" id="contadorMensagens">0</span>
+                </a>
+
+                <a href="#estatisticas">
+                    <span>▥</span> Estatísticas
+                </a>
+
+                <a href="#configuracoes">
+                    <span>⚙</span> Configurações
+                </a>
+
+                <button id="btnTema" type="button">
+                    ☀️ Tema claro
+                </button>
+
+                <button id="btnSair" type="button">
+                    ⇥ Sair
+                </button>
+
+            </nav>
+
+            <div class="frase-admin">
+                <span>🚀</span>
+                <p>Construindo<br>um futuro digital!</p>
+            </div>
+
+            <div class="redes-admin">
+                <span>▶</span>
+                <span>●</span>
+                <span>in</span>
+                <span>𝕏</span>
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="admin-content">
+
+            <!-- CABEÇALHO -->
+            <header class="admin-header">
+
+                <h1>
+                    <span class="icone-header">➤</span>
+                    Painel de Administração
+                </h1>
+
+                <div class="informacoes-header">
+
+                    
+                    <span class="estado-online">
+                        <span></span> Online
+                    </span>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTEÚDO -->
+            <main class="admin-container" id="inicio">
+
+                <!-- BOAS-VINDAS E PESQUISA -->
+                <section class="boas-vindas">
+
+                    <div>
+                        <h2>Bem-vindo, Sílvio!</h2>
+
+                        <p>
+                            Aqui você pode gerenciar as mensagens
+                            recebidas no seu site.
+                        </p>
+                    </div>
+
+                    <div class="pesquisa-container">
+
+                        <span class="icone-pesquisa">⌕</span>
+
+                        <input
+                            type="text"
+                            id="pesquisarMensagens"
+                            placeholder="Pesquisar mensagens..."
+                            aria-label="Pesquisar mensagens"
+                        >
+
+                        <button type="button" id="btnPesquisar">
+                            Pesquisar
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ESTATÍSTICAS -->
+                <section class="estatisticas" id="estatisticas">
+
+                    <!-- TOTAL -->
+                    <div class="estatistica-card card-total">
+
+                        <div class="estatistica-icone">✉</div>
+
+                        <div class="estatistica-info">
+                            <h3>Total de mensagens</h3>
+                            <p id="totalMensagens">0</p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- NÃO LIDAS -->
+                    <div class="estatistica-card card-nao-lidas">
+
+                        <div class="estatistica-icone">●●●</div>
+
+                        <div class="estatistica-info">
+                            <h3>Mensagens não lidas</h3>
+                            <p id="mensagensNaoLidas">—</p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- RESPONDIDAS -->
+                    <div class="estatistica-card card-respondidas">
+
+                        <div class="estatistica-icone">▥</div>
+
+                        <div class="estatistica-info">
+                            <h3>Mensagens respondidas</h3>
+                            <p id="mensagensRespondidas">—</p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- ÚLTIMA MENSAGEM -->
+                    <div class="estatistica-card card-ultima">
+
+                        <div class="estatistica-icone">▦</div>
+
+                        <div class="estatistica-info">
+                            <h3>Última mensagem</h3>
+                            <p id="ultimaMensagem">—</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- MENSAGENS RECEBIDAS -->
+                <section class="mensagens" id="mensagens">
+
+                    <div class="mensagens-header">
+
+                        <h3>
+                            <span>●</span>
+                            Mensagens recebidas
+                        </h3>
+
+                        <button id="btnAtualizar" type="button">
+                            ↻ Atualizar
+                        </button>
+
+                    </div>
+
+                    <div id="listaMensagens">
+                        <p>A carregar mensagens...</p>
+                    </div>
+
+                </section>
+
+
+<!-- CONFIGURAÇÕES -->
+<section class="configuracoes" id="configuracoes">
+
+    <div class="configuracoes-header">
+        <h2>⚙ Configurações</h2>
+        <p>Personaliza e gere o teu painel administrativo.</p>
+    </div>
+
+    <div class="configuracoes-grid">
+
+       
+<!-- PERFIL -->
+<div class="configuracao-card">
+    <div class="configuracao-titulo">
+        <span>👤</span>
+        <h3>Perfil do administrador</h3>
+    </div>
+
+    <div class="perfil-configuracao">
+        <img id="fotoAdminConfig"
+             src="imagens/perfil.jpg"
+             alt="Fotografia do administrador">
+
+        <div>
+            <h4 id="nomeAdminConfig">Sílvio Baptista</h4>
+            <p>Administrador</p>
+        </div>
+    </div>
+
+    <!-- SEGURANÇA DA CONTA -->
+<div class="configuracao-card">
+
+    <div class="configuracao-titulo">
+        <span>🔐</span>
+        <h3>Segurança da conta</h3>
+    </div>
+
+    <p class="configuracao-descricao">
+        Gere a segurança e a palavra-passe da tua conta administrativa.
+    </p>
+
+    <div class="estado-conta">
+    <div class="estado-conta-item">
+        <span>Estado da conta</span>
+        <strong id="estadoConta">A verificar...</strong>
+    </div>
+
+    <div class="estado-conta-item">
+        <span>Último acesso</span>
+        <strong id="ultimoAcesso">A verificar...</strong>
+    </div>
+</div>
+
+    <div class="campo-perfil">
+        <label>Palavra-passe</label>
+
+        <input
+            type="password"
+            value="********"
+            disabled
+        >
+    </div>
+
+    <button type="button" id="btnAlterarPassword">
+        Alterar palavra-passe
+    </button>
+
+</div>
+
+
+<div class="alterar-fotografia">
+    <label for="novaFotografiaAdmin">
+        📷 Alterar fotografia
+    </label>
+
+    <input
+        type="file"
+        id="novaFotografiaAdmin"
+        accept="image/jpeg,image/png,image/webp"
+    >
+
+    <small>Seleciona uma imagem JPG, PNG ou WEBP.</small>
+</div>
+
+<button type="button" id="btnDescarregarFoto">
+    ⬇ Descarregar fotografia
+</button>
+
+
+    <p class="configuracao-descricao">
+        Atualiza as informações do teu perfil administrativo.
+    </p>
+
+    <div class="campo-perfil">
+        <label for="novoNomeAdmin">Nome do administrador</label>
+        <input
+            type="text"
+            id="novoNomeAdmin"
+            placeholder="Introduz o teu nome"
+            maxlength="60"
+        >
+    </div>
+
+    <button type="button" id="btnGuardarPerfil">
+        Guardar alterações
+    </button>
+</div>
+
+<!-- INFORMAÇÕES DA CONTA -->
+<div class="configuracao-card">
+
+    <div class="configuracao-titulo">
+        <span>📋</span>
+        <h3>Informações da conta</h3>
+    </div>
+
+    <p class="configuracao-descricao">
+        Consulta os dados da tua conta administrativa.
+    </p>
+
+    <div class="estado-conta">
+        <div class="estado-conta-item">
+            <span>E-mail do administrador</span>
+            <strong id="emailAdmin">A carregar...</strong>
+        </div>
+
+        <div class="estado-conta-item">
+            <span>Verificação do e-mail</span>
+            <strong id="verificacaoEmail">A verificar...</strong>
+        </div>
+    </div>
+
+</div>
+
+<!-- REGISTO DE ATIVIDADE -->
+<div class="configuracao-card">
+
+    <div class="configuracao-titulo">
+        <span>📊</span>
+        <h3>Registo de atividade</h3>
+    </div>
+
+    <p class="configuracao-descricao">
+        Consulta o histórico das atividades realizadas
+        na área administrativa.
+    </p>
+
+    <div class="filtro-atividades">
+    <label for="filtroAtividade">Filtrar atividades:</label>
+
+    <select id="filtroAtividade">
+        <option value="todas">Todas as atividades</option>
+        <option value="Sessão iniciada">Sessões iniciadas</option>
+        <option value="Perfil atualizado">Perfil atualizado</option>
+        <option value="Fotografia descarregada">Fotografias descarregadas</option>
+        <option value="Redefinição de palavra-passe">Redefinição de palavra-passe</option>
+
+        </select>
+</div>
+
+<!-- BOTÃO EXPORTAR HISTÓRICO -->
+<button type="button" id="btnExportarHistorico">
+    📥 Exportar histórico
+</button>
+
+<div class="historico-atividades" id="historicoAtividades">
+    <p>A carregar histórico de atividades...</p>
+</div>
+
+</div>
+        <!-- APARÊNCIA -->
+        <div class="configuracao-card">
+
+            <div class="configuracao-titulo">
+                <span>🎨</span>
+                <h3>Aparência</h3>
+            </div>
+
+            <p>Personaliza o aspeto visual do painel.</p>
+
+            <div class="configuracao-opcao">
+                <div>
+                    <strong>Tema do painel</strong>
+                    <small>Alterna entre tema claro e escuro.</small>
+                </div>
+
+                <span>Controlado pelo botão Tema no menu lateral</span>
+            </div>
+
+        </div>
+
+        <!-- NOTIFICAÇÕES -->
+        <div class="configuracao-card">
+
+            <div class="configuracao-titulo">
+                <span>🔔</span>
+                <h3>Notificações</h3>
+            </div>
+
+            <p>Controla os avisos de novas mensagens recebidas.</p>
+
+            <div class="configuracao-opcao">
+                <div>
+                    <strong>Notificações de mensagens</strong>
+                    <small>Receber avisos quando chegar uma mensagem.</small>
+                </div>
+
+                <label class="interruptor">
+                    <input type="checkbox" id="notificacoesAtivas" checked>
+                    <span class="interruptor-slider"></span>
+                </label>
+            </div>
+
+        </div>
+
+        <!-- SEGURANÇA -->
+        <div class="configuracao-card">
+
+            <div class="configuracao-titulo">
+                <span>🔐</span>
+                <h3>Segurança</h3>
+            </div>
+
+            <p>Protege o acesso à tua conta administrativa.</p>
+
+            <div class="configuracao-opcao">
+                <div>
+                    <strong>Palavra-passe</strong>
+                    <small>Atualiza a palavra-passe da tua conta.</small>
+                </div>
+
+                <button type="button" id="btnAlterarSenha">
+                    Alterar
+                </button>
+            </div>
+
+        </div>
+
+        <!-- SISTEMA -->
+        <div class="configuracao-card">
+
+            <div class="configuracao-titulo">
+                <span>💻</span>
+                <h3>Informações do sistema</h3>
+            </div>
+
+            <p>Dados gerais da plataforma.</p>
+
+            <div class="informacao-sistema">
+                <p><strong>Plataforma:</strong> Portefólio Pessoal</p>
+                <p><strong>Responsável:</strong> Sílvio Baptista</p>
+                <p><strong>Estado:</strong> <span class="sistema-ativo">Ativo</span></p>
+                <p><strong>Base de dados:</strong> Firebase</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+            </main>
+
+
+            <!-- RODAPÉ -->
+            <footer class="admin-footer">
+
+                <p>
+                    © 2026 Sílvio Baptista. Todos os direitos reservados.
+                </p>
+
+                <p>
+                    ❤️ Feito com ❤️ por Sílvio Baptista
+                </p>
+
+            </footer>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="js/admin.js"></script>
+
+</body>
+</html>
